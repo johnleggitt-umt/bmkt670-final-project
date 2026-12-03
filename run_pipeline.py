@@ -1,5 +1,6 @@
 import subprocess
 import sys
+from pathlib import Path
 
 # Extract steps take a long time (~ three - four hours) to run. Set this value to True if you want them to run.
 run_extract_steps = False
@@ -23,6 +24,11 @@ model_steps = [
     "ai/generate_summaries.py", # generate AI summaries for predictions
 ]
 
+# Create folders for data if they don't already exist
+Path("data/raw").mkdir(parents=True, exist_ok=True)
+Path("data/clean").mkdir(parents=True, exist_ok=True)
+
+# Running the steps
 if run_extract_steps:
     print("Running Data Extraction steps:")
     for step in extract_steps:
